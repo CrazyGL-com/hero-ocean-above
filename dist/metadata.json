@@ -1,0 +1,202 @@
+{
+	"name": "Ocean Above",
+	"slug": "ocean-above",
+	"version": 1,
+	"description": "Top-down stylised ocean. Wave height-field via FBM, foam crests on the sharpest gradients, sun glints across the highest peaks. Pointer pushes the water.",
+	"dependencies": [],
+	"authorName": "@ybouane",
+	"authorUrl": "https://x.com/ybouane",
+	"tags": [
+		"ocean",
+		"water",
+		"top-down",
+		"foam",
+		"premium"
+	],
+	"category": "Premium",
+	"featured": true,
+	"poster": "/images/heroes/ocean-above.png",
+	"install": {
+		"package": "@crazygl/hero-ocean-above"
+	},
+	"config": {
+		"managedWidth": true,
+		"innerWidth": 1100,
+		"managedHeight": true,
+		"defaultHeight": 720,
+		"styleInheritance": "none",
+		"usesCanvas": true,
+		"usesWebGL": true,
+		"pointerTracking": true,
+		"resizeTracking": true,
+		"interactive": true,
+		"supportsFontCustomization": true,
+		"interactivityModes": [
+			"pointer",
+			"none"
+		],
+		"interactivity": "pointer"
+	},
+	"customizer": {
+		"sections": [
+			{
+				"label": "Content",
+				"fields": [
+					{
+						"id": "contentType",
+						"label": "Content Type",
+						"type": "select",
+						"default": "heading",
+						"options": [
+							{
+								"label": "Heading",
+								"value": "heading"
+							},
+							{
+								"label": "Two Columns",
+								"value": "two-columns"
+							},
+							{
+								"label": "Custom",
+								"value": "custom"
+							}
+						]
+					},
+					{
+						"id": "heading",
+						"label": "Heading",
+						"type": "text",
+						"default": "Open water.",
+						"showWhen": {
+							"contentType": "heading"
+						}
+					},
+					{
+						"id": "subheading",
+						"label": "Subheading",
+						"type": "textarea",
+						"default": "Looking straight down \u2014 wind chop, foam on the breaks, sun glints across the highest peaks.",
+						"showWhen": {
+							"contentType": "heading"
+						}
+					},
+					{
+						"id": "column1",
+						"label": "Column 1",
+						"type": "node",
+						"default": "<h2>FBM swell</h2><p>Multi-octave noise with a wind drift in x.</p>",
+						"showWhen": {
+							"contentType": "two-columns"
+						}
+					},
+					{
+						"id": "column2",
+						"label": "Column 2",
+						"type": "node",
+						"default": "<h2>Foam on gradients</h2><p>Sharpest slopes carry foam crests.</p>",
+						"showWhen": {
+							"contentType": "two-columns"
+						}
+					},
+					{
+						"id": "content",
+						"label": "Content",
+						"type": "node",
+						"default": "<h1>Open water.</h1>",
+						"showWhen": {
+							"contentType": "custom"
+						}
+					}
+				]
+			},
+			{
+				"label": "Water",
+				"fields": [
+					{
+						"id": "deepColor",
+						"label": "Deep colour",
+						"type": "color",
+						"default": "#0a1f44"
+					},
+					{
+						"id": "shallowColor",
+						"label": "Shallow colour",
+						"type": "color",
+						"default": "#2a7da8"
+					},
+					{
+						"id": "foamColor",
+						"label": "Foam",
+						"type": "color",
+						"default": "#ffffff"
+					},
+					{
+						"id": "sunColor",
+						"label": "Sun glint",
+						"type": "color",
+						"default": "#fff5d0"
+					},
+					{
+						"id": "amplitude",
+						"label": "Wave amplitude",
+						"type": "slider",
+						"default": 0.35,
+						"min": 0.1,
+						"max": 1.5,
+						"step": 0.05
+					},
+					{
+						"id": "scale",
+						"label": "Wave scale",
+						"type": "slider",
+						"default": 1.75,
+						"min": 0.4,
+						"max": 2.5,
+						"step": 0.05
+					},
+					{
+						"id": "windSpeed",
+						"label": "Wind drift",
+						"type": "slider",
+						"default": 0.2,
+						"min": 0,
+						"max": 2,
+						"step": 0.05
+					},
+					{
+						"id": "foamAmount",
+						"label": "Foam amount",
+						"type": "slider",
+						"default": 0.5,
+						"min": 0,
+						"max": 2,
+						"step": 0.05
+					},
+					{
+						"id": "sunStrength",
+						"label": "Sun glint strength",
+						"type": "slider",
+						"default": 1.1,
+						"min": 0,
+						"max": 2.5,
+						"step": 0.05
+					}
+				]
+			},
+			{
+				"label": "Typography",
+				"fields": [
+					{
+						"id": "headingFontFamily",
+						"label": "Heading Font",
+						"type": "font",
+						"default": "Inherit",
+						"showWhen": {
+							"contentType": "heading"
+						}
+					}
+				]
+			}
+		]
+	}
+}
